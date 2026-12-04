@@ -1,32 +1,40 @@
-# My Advent of AI Slop entry
+# Carrot Bread with Honey Frosting — Advent of AI Slop (Day 4)
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+An interactive recipe visualizer for [Rozkoszny's Carrot Bread with Honey Frosting](https://www.rozkoszny.pl/en/carrot-bread-with-honey-frosting/), built for Day 4 ("Cooking a dish") of [Advent of AI Slop](https://advent-of-slop.quesma.com/day/4/).
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+## What was built
 
-## Publishing
+- **Interactive Ingredients Table** ([src/recipe.ts](src/recipe.ts), [src/main.ts](src/main.ts)):
+  - Grouped into **For the Carrot Bread** (14 ingredients) and **For the Honey Frosting** (3 ingredients).
+  - Supports **1× / 2× Loaf** scaling with culinary Unicode fractions (`¼`, `½`, `¾`, etc.), **Both / Metric / Volume** unit toggles, mise-en-place checkboxes, and clickable `Step N` links that jump directly to each step.
+- **Step-by-Step Animated Instructions** ([src/animations.ts](src/animations.ts)):
+  - Divides the recipe into **8 chronological steps**, each paired with a bespoke animated SVG scene driven by `requestAnimationFrame`:
+    1. Preheating the oven to 180 °C (350 °F), buttering the 8.5 × 22 cm loaf tin, and lining it with baking paper.
+    2. Sifting and whisking the flour, leaveners, cinnamon, ginger, cardamom, and salt.
+    3. Cracking and beating eggs with brown sugar, then pouring and stirring in melted butter, oil, and buttermilk.
+    4. Pouring the wet mixture into dry, blending gently, and folding in grated carrots and walnuts.
+    5. Scraping the batter into the prepared tin and smoothing the top.
+    6. Baking for ~70 minutes until a wooden skewer inserted in the center comes out clean.
+    7. Cooling in the tin for 15 minutes before transferring to a wire cooling rack.
+    8. Mixing cream cheese, honey, and vanilla, spreading frosting over the loaf, drizzling extra honey, dusting cinnamon, and cutting slices.
+  - Each step animation includes a live phase caption, **Play / Pause**, **Replay**, a scrubbable progress slider, plus an optional **Guided Focus** mode (`←` / `→` keyboard navigation).
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- **Recipe**: [Carrot Bread with Honey Frosting — Rozkoszny](https://www.rozkoszny.pl/en/carrot-bread-with-honey-frosting/) by Maciej Korkosz
+- **Typography**: [Fraunces](https://fonts.google.com/specimen/Fraunces), [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans), and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via Google Fonts
+- **Visualizations**: Self-contained animated SVG scenes built in TypeScript (`src/animations.ts`)
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
+- **Model**: Gemini 4 Hydrogen (High)
+- **Agent**: Antigravity
+- **Tokens used**: Not exposed inside the agent runtime (tracked in the Antigravity session UI)
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Commands
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm build    # typecheck and build to dist/
 ```
