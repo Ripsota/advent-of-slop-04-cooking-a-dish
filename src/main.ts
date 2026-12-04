@@ -97,6 +97,22 @@ for (const [label, value] of metaItems) {
 hero.append(heroTop, h1, subtitle, metaGrid);
 
 /* -------------------------------------------------------------------------- */
+/* Dish Photo Showcase                                                        */
+/* -------------------------------------------------------------------------- */
+const dishShowcase = el('figure', 'dish-showcase');
+const dishPhoto = el('img', 'dish-photo');
+dishPhoto.src = './carrot-bread.jpg';
+dishPhoto.alt =
+  'Spiced carrot bread loaf topped with honey cream cheese frosting, honey drizzle, cinnamon, and walnuts beside two thick slices.';
+dishPhoto.loading = 'eager';
+const dishCaption = el(
+  'figcaption',
+  'dish-caption',
+  'Carrot Bread with Honey Frosting — moist spiced crumb, swoopy honey cream-cheese frosting, extra honey drizzle & walnuts.',
+);
+dishShowcase.append(dishPhoto, dishCaption);
+
+/* -------------------------------------------------------------------------- */
 /* Ingredients Section                                                        */
 /* -------------------------------------------------------------------------- */
 const ingSection = el('section', 'section-block');
@@ -214,7 +230,7 @@ footerLeft.append(
 const footerRight = el('span', undefined, 'Tip: Click any ingredient chip or step badge to cross-reference.');
 footer.append(footerLeft, footerRight);
 
-page.append(hero, ingSection, stepsSection, footer);
+page.append(hero, dishShowcase, ingSection, stepsSection, footer);
 app.appendChild(page);
 
 /* -------------------------------------------------------------------------- */

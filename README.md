@@ -23,7 +23,7 @@ An interactive recipe visualizer for [Rozkoszny's Carrot Bread with Honey Frosti
 
 - **Recipe**: [Carrot Bread with Honey Frosting — Rozkoszny](https://www.rozkoszny.pl/en/carrot-bread-with-honey-frosting/) by Maciej Korkosz
 - **Typography**: [Fraunces](https://fonts.google.com/specimen/Fraunces), [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans), and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via Google Fonts
-- **Visualizations**: Self-contained animated SVG scenes built in TypeScript (`src/animations.ts`)
+- **Visualizations**: Self-contained animated SVG scenes built in TypeScript (`src/animations.ts`) and a generated dish photograph (`public/carrot-bread.jpg`)
 
 ## How it was made
 
